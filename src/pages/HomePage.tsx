@@ -80,11 +80,14 @@ export default function HomePage() {
 
       <div id="services" data-webild-section="ServicesCanvasBoard" data-webild-section-id="ServicesCanvasBoard-1" data-section="services">
         <ServicesCanvasBoard
+          note="Beneficios"
           title="Mecanismo mágico"
           items={[
             {
               title: "1. PRESIONA",
               description: "Presiona el centro hacia abajo para aplanar la pelota y formar el disco.",
+              imageSrc: "photo://blue and yellow magic frisbee ball pressed flat",
+              imageAlt: "Pelota frisbee aplanada como disco",
               tags: [
                 "Plástico ABS suave",
                 "Resorte interno",
@@ -96,6 +99,8 @@ export default function HomePage() {
             {
               title: "2. LANZA",
               description: "Lánzala lejos. El aire la mantiene plana mientras vuela a gran velocidad.",
+              imageSrc: "photo://flying frisbee disc toy for dog in park",
+              imageAlt: "Disco frisbee volando en el parque",
               tags: [
                 "Disco 23 cm",
                 "Vuelo estable",
@@ -107,6 +112,8 @@ export default function HomePage() {
             {
               title: "3. ATRAPA",
               description: "En pleno vuelo, el resorte la vuelve a transformar en pelota saltarina.",
+              imageSrc: "photo://dog playing with blue and yellow bouncing ball toy",
+              imageAlt: "Perro atrapando la pelota saltarina",
               tags: [
                 "Pelota 17 cm",
                 "Azul y amarillo",
