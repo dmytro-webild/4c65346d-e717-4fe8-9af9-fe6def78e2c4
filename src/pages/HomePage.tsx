@@ -86,8 +86,8 @@ export default function HomePage() {
             {
               title: "1. PRESIONA",
               description: "Presiona el centro hacia abajo para aplanar la pelota y formar el disco.",
-              imageSrc: "https://img.b2bpic.net/free-photo/colorful-pop-it-toy-background-close-up_58702-5379.jpg",
-              imageAlt: "Colorful pop it toy over background - Close up",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796681142406-tx9h71q7.png",
+              imageAlt: "Pelota Frisbee Mágica - Presiona el centro",
               tags: [
                 "Plástico ABS suave",
                 "Resorte interno",
