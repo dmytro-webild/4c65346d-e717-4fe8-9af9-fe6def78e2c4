@@ -1,5 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Just+Me+Again+Down+Here&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Outfit:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Just+Me+Again+Down+Here&family=Pixelify+Sans:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 @import "./styles/animations.css";
 @import "./styles/masks.css";
@@ -10,15 +9,15 @@
 
 /* webild:theme-ai */
 :root {
-  --primary-cta: #d32f2f;
-  --primary-cta-text: #fdfbf7;
-  --secondary-cta: #f1ac34;
-  --secondary-cta-text: #15241d;
-  --background-accent: #d32f2f;
+  --primary-cta: #f1f1ff;
+  --primary-cta-text: #0f1029;
+  --secondary-cta: #ff6fae;
+  --secondary-cta-text: #0f1029;
+  --background-accent: #5ef0c4;
 
-  --background: #fdfbf7;
-  --foreground: #15241d;
-  --card: #f1efeb;
+  --background: #0f1029;
+  --foreground: #f1f1ff;
+  --card: #1b1c3d;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -26,22 +25,22 @@
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #ffd0c8;
-  --muted-foreground: #525e58;
+  --muted: #2a2550;
+  --muted-foreground: #a9aacb;
   --accent: var(--background-accent);
-  --accent-foreground: #fdfbf7;
-  --deep: #112e22;
-  --deep-foreground: #fdfbf7;
+  --accent-foreground: #0f1029;
+  --deep: #07081a;
+  --deep-foreground: #f1f1ff;
   --destructive: #e5484d;
   --destructive-foreground: #161616;
-  --border: #e5e2dd;
-  --input: #cac7c1;
+  --border: #2b2d55;
+  --input: #4a4c78;
   --ring: var(--primary-cta);
-  --tint-1: #ff9b90;
-  --tint-2: #ffcac2;
-  --tint-3: #ff9c91;
+  --tint-1: #ffe14d;
+  --tint-2: #2a2550;
+  --tint-3: #7fd0ff;
 
-  --font-heading: "Outfit", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-heading: "Pixelify Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-body: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-label: "DM Mono", ui-monospace, Menlo, monospace;
   --font-script: "Just Me Again Down Here", "Comic Sans MS", cursive;
@@ -134,7 +133,7 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: "Outfit", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: "Pixelify Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-weight: var(--heading-weight);
     letter-spacing: var(--heading-tracking);
     line-height: var(--heading-leading);
@@ -349,16 +348,16 @@
 [data-tone="deep"] {
   --background: var(--deep);
   --foreground: var(--deep-foreground);
-  --card: #f1efeb;
+  --card: #1b1c3d;
   --card-foreground: var(--deep-foreground);
   --primary: var(--deep-foreground);
   --primary-foreground: var(--deep);
   --secondary: #f1ac34;
   --secondary-foreground: var(--deep-foreground);
-  --muted: #ffd0c8;
-  --muted-foreground: #525e58;
-  --border: #e5e2dd;
-  --input: #cac7c1;
+  --muted: #2a2550;
+  --muted-foreground: #a9aacb;
+  --border: #2b2d55;
+  --input: #4a4c78;
   --ring: var(--deep-foreground);
   background-color: var(--background);
   color: var(--foreground);
