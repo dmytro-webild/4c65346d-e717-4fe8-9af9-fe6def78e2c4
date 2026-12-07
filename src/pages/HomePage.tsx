@@ -60,7 +60,7 @@ export default function HomePage() {
               label: "Juego activo"
             },
             {
-              value: 100,
+              value: 97,
               suffix: "%",
               label: "Menos estrés"
             },
