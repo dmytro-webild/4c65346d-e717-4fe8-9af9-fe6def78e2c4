@@ -27,16 +27,16 @@ export type ServicesCanvasBoardProps = {
 
 const DEFAULT_TOY_PHOTOS = [
   {
-    imageSrc: "photo://blue and yellow magic frisbee ball toy for dogs",
-    imageAlt: "Pelota frisbee mágica 2 en 1",
+    imageSrc: "https://images.pexels.com/photos/1179863/pexels-photo-1179863.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    imageAlt: "blue and yellow magic frisbee ball toy for dogs",
   },
   {
-    imageSrc: "photo://flying frisbee disc toy in mid air for dog",
-    imageAlt: "Disco frisbee volando en el aire",
+    imageSrc: "https://images.pexels.com/photos/3797991/pexels-photo-3797991.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    imageAlt: "flying frisbee disc toy in mid air for dog",
   },
   {
-    imageSrc: "photo://dog catching blue and yellow bouncing ball toy",
-    imageAlt: "Perro jugando con pelota saltarina",
+    imageSrc: "https://img.b2bpic.net/free-photo/attractive-young-woman-colorful-sport-wear-beach_343596-1832.jpg",
+    imageAlt: "Attractive young woman in colorful sport wear on beach",
   },
 ];
 
