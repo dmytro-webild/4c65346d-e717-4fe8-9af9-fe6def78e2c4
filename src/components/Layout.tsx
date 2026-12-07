@@ -1,10 +1,13 @@
 import { Outlet } from "react-router-dom";
 import NavbarTabStrip from "@/components/navbars/NavbarTabStrip";
 import FooterRulerIndex from "@/components/sections/footer/FooterRulerIndex";
+import MobileStickyBuyBar from "@/components/ui/MobileStickyBuyBar";
+import WhatsAppFloatButton from "@/components/ui/WhatsAppFloatButton";
+import DiscountBanner from "@/components/ui/DiscountBanner";
 
 export default function Layout() {
   return (
-    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="default" data-card="default" data-pattern="grid">
+    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground overflow-x-hidden" data-button="default" data-card="default" data-pattern="grid">
       <header data-webild-section="Header">
         <NavbarTabStrip
           brand="Frisbee Mágico"
@@ -41,10 +44,18 @@ export default function Layout() {
           introDelay={1.6}
         />
       </header>
-      <main className="flex-grow" data-button="default" data-card="default" data-pattern="grid">
+
+      {/* Main Content area with bottom padding on mobile for sticky buy bar */}
+      <main className="flex-grow pb-24 lg:pb-0" data-button="default" data-card="default" data-pattern="grid">
         <Outlet />
       </main>
-      <footer data-webild-section="Footer" data-section="footer">
+
+      {/* Floating UI Elements */}
+      <DiscountBanner code="NAVIDAD10" discountText="🎁 ¡Descuento de Navidad! Consigue un 10% OFF EXTRA hoy:" />
+      <MobileStickyBuyBar price="$44.990 CLP" packName="Pack 2 (Más vendido)" targetHref="#pricing" buttonText="Comprar ahora" />
+      <WhatsAppFloatButton phone="[NÚMERO]" message="Hola, quiero info de la pelota frisbee" />
+
+      <footer data-webild-section="Footer" data-section="footer" className="pb-20 lg:pb-0">
         <FooterRulerIndex
           wordmark="Frisbee Mágico"
           columns={[

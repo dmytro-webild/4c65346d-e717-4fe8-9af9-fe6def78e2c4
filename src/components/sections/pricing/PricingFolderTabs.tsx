@@ -7,12 +7,14 @@ import DepthTiltCard from "@/components/library/effects/DepthTiltCard";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Plan = {
+export type Plan = {
   label?: string;
   title: string;
   price: string;
   period?: string;
   description?: string;
+  badge?: string;
+  featured?: boolean;
   features?: string[];
   button?: { text: string; href?: string };
 };
@@ -29,18 +31,57 @@ type PricingFolderTabsProps = {
 const BULLETS = ["bg-secondary", "bg-[var(--tint-1)]", "bg-[var(--tint-3)]", "bg-accent"];
 
 const DEFAULT_ITEMS: Plan[] = [
-  { label: "Plan 01", title: "Sprint", price: "$6,500", period: "/project", description: "A focused two week push on one problem.", features: ["Discovery workshop", "Clickable prototype", "Test with five users"], button: { text: "Book a sprint", href: "#contact" } },
-  { label: "Plan 02", title: "Brand", price: "$14,000", period: "/project", description: "A full identity, ready for every surface.", features: ["Strategy and naming", "Logo and type system", "Guidelines"], button: { text: "Start a brand", href: "#contact" } },
-  { label: "Plan 03", title: "Partner", price: "$9,000", period: "/month", description: "A design team on call, month to month.", features: ["Product and web design", "Weekly reviews", "Design system care"], button: { text: "Talk to us", href: "#contact" } },
+  {
+    label: "1 Unidad",
+    title: "1 Frisbee Mágico",
+    price: "$24.990",
+    period: "CLP",
+    description: "Precio normal $29.990",
+    features: ["Azul con amarillo", "Envío a todo Chile", "100% Garantizado"],
+    button: { text: "Comprar 1 unidad", href: "#contact" },
+  },
+  {
+    label: "Pack 2",
+    title: "2 Frisbees Mágicos",
+    price: "$44.990",
+    period: "CLP",
+    description: "El pack más vendido para tu mascota",
+    badge: "🔥 MÁS VENDIDO",
+    featured: true,
+    features: ["2 Frisbees Azul/Amarillo", "Envío prioritario a Chile", "Ahorro inmediato de $14.990"],
+    button: { text: "Comprar Pack 2", href: "#contact" },
+  },
+  {
+    label: "Pack 3",
+    title: "3 Frisbees Mágicos",
+    price: "$59.990",
+    period: "CLP",
+    description: "El mayor descuento para regalar",
+    badge: "🎁 MÁXIMO AHORRO",
+    features: ["3 Frisbees Azul/Amarillo", "Envío gratis a todo Chile", "Máximo ahorro familiar"],
+    button: { text: "Comprar Pack 3", href: "#contact" },
+  },
 ];
 
-const PlanCard = ({ plan, index }: { plan: Plan; index: number }) => {
+const PlanCard = ({
+  plan,
+  index,
+  isSelected,
+  onSelect,
+}: {
+  plan: Plan;
+  index: number;
+  isSelected?: boolean;
+  onSelect?: () => void;
+}) => {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const [touch, setTouch] = useState(false);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const rotateX = useTransform(scrollYProgress, [0, 1], [7, -7]);
   const rotateY = useTransform(scrollYProgress, [0, 1], [index % 2 === 0 ? -4 : 4, index % 2 === 0 ? 4 : -4]);
+
+  const isFeatured = plan.featured || index === 1;
 
   useEffect(() => {
     setTouch(!window.matchMedia("(hover: hover) and (pointer: fine)").matches);
@@ -55,40 +96,91 @@ const PlanCard = ({ plan, index }: { plan: Plan; index: number }) => {
       whileInView="shown"
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}
       style={scrollTilt ? { rotateX, rotateY, transformPerspective: 900 } : undefined}
-      className="h-full"
+      className="h-full relative"
+      onClick={onSelect}
     >
       <DepthTiltCard maxTilt={8} className="h-full">
-        <div className="flex h-full flex-col">
-          <motion.div
-            variants={{ hidden: { scale: 0.6, rotate: -8, opacity: 0 }, shown: { scale: 1, rotate: 0, opacity: 1 } }}
-            transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 17, delay: index * 0.06 }}
-            className="ml-[clamp(1rem,2vw,1.75rem)] w-fit origin-bottom"
-          >
-            <div className="flex h-[2.5rem] items-center gap-[0.5rem] bg-foreground px-[1.75rem] text-background [clip-path:polygon(0_100%,1.25rem_0,calc(100%-1.25rem)_0,100%_100%)]">
-              <div aria-hidden="true" className="size-[0.5rem] bg-background" />
-              <p className="whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-none">{plan.label ?? `Plan ${String(index + 1).padStart(2, "0")}`}</p>
-            </div>
-          </motion.div>
-          <div className="flex grow flex-col bg-card p-[clamp(1.25rem,2.4vw,2rem)] text-card-foreground">
-            <h3 className="font-[family-name:var(--font-body)] text-[length:var(--text-h3)] font-medium leading-[1.1] [overflow-wrap:break-word]">{plan.title}</h3>
+        <div
+          className={cn(
+            "flex h-full flex-col transition-all duration-300 rounded-[var(--radius-card)]",
+            isFeatured ? "ring-2 ring-accent shadow-2xl scale-[1.02] lg:scale-105 z-10" : "ring-1 ring-border/80",
+            isSelected ? "ring-2 ring-secondary" : ""
+          )}
+        >
+          {/* Tab label header */}
+          <div className="flex items-center justify-between">
+            <motion.div
+              variants={{ hidden: { scale: 0.6, rotate: -8, opacity: 0 }, shown: { scale: 1, rotate: 0, opacity: 1 } }}
+              transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 17, delay: index * 0.06 }}
+              className="ml-[clamp(1rem,2vw,1.75rem)] w-fit origin-bottom"
+            >
+              <div
+                className={cn(
+                  "flex h-[2.5rem] items-center gap-[0.5rem] px-[1.75rem] text-background [clip-path:polygon(0_100%,1.25rem_0,calc(100%-1.25rem)_0,100%_100%)]",
+                  isFeatured ? "bg-accent text-accent-foreground font-bold" : "bg-foreground text-background"
+                )}
+              >
+                <div aria-hidden="true" className="size-[0.5rem] bg-current" />
+                <p className="whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-none font-bold">
+                  {plan.label ?? `Pack ${String(index + 1)}`}
+                </p>
+              </div>
+            </motion.div>
+
+            {(plan.badge || isFeatured) && (
+              <span className="mr-3 mb-1 px-3 py-1 bg-accent text-accent-foreground font-mono text-[0.75rem] font-extrabold uppercase tracking-wider rounded-full shadow-md animate-pulse">
+                {plan.badge || "🔥 MÁS VENDIDO"}
+              </span>
+            )}
+          </div>
+
+          <div className="flex grow flex-col bg-card p-[clamp(1.25rem,2.4vw,2rem)] text-card-foreground rounded-b-[var(--radius-card)]">
+            <h3 className="font-[family-name:var(--font-body)] text-[length:var(--text-h3)] font-medium leading-[1.1] [overflow-wrap:break-word]">
+              {plan.title}
+            </h3>
             <div className="mt-[1rem] flex flex-wrap items-baseline gap-x-[0.4rem]">
-              <p className="whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-h3)] font-medium leading-[1.1]">{plan.price}</p>
-              {plan.period && <p className="whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-small)] uppercase text-muted-foreground">{plan.period}</p>}
+              <p className="whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-h3)] font-bold leading-[1.1] text-accent">
+                {plan.price}
+              </p>
+              {plan.period && (
+                <p className="whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-small)] uppercase text-muted-foreground font-medium">
+                  {plan.period}
+                </p>
+              )}
             </div>
-            {plan.description && <p className="mt-[0.75rem] text-[length:var(--text-body)] leading-[1.45] text-balance text-muted-foreground">{plan.description}</p>}
-            <div aria-hidden="true" className="my-[1.25rem] h-px w-full bg-input" />
+            {plan.description && (
+              <p className="mt-[0.75rem] text-[length:var(--text-body)] leading-[1.45] text-balance text-muted-foreground">
+                {plan.description}
+              </p>
+            )}
+            <div aria-hidden="true" className="my-[1.25rem] h-px w-full bg-input/50" />
             <ul className="flex grow flex-col gap-[0.65rem]">
               {(plan.features ?? []).map((feature, featureIndex) => (
                 <li key={featureIndex} className="flex items-start gap-[0.65rem]">
-                  <div aria-hidden="true" className={`mt-[0.45em] size-[0.55rem] shrink-0 ${BULLETS[featureIndex % BULLETS.length]}`} />
+                  <div aria-hidden="true" className={`mt-[0.45em] size-[0.55rem] shrink-0 rounded-full ${BULLETS[featureIndex % BULLETS.length]}`} />
                   <p className="text-[length:var(--text-body)] leading-[1.45]">{feature}</p>
                 </li>
               ))}
             </ul>
+
             {plan.button && (
-              <a href={plan.button.href ?? "#"} className="btn-primary mt-[1.75rem] w-full">
-                <p className="btn-label">{plan.button.text}</p>
-              </a>
+              <div className="mt-[1.75rem] flex flex-col gap-3">
+                <a
+                  href={plan.button.href ?? "#contact"}
+                  className={cn("btn-primary w-full shadow-lg text-center font-bold", isFeatured ? "bg-accent text-accent-foreground" : "")}
+                >
+                  <p className="btn-label">{plan.button.text}</p>
+                </a>
+
+                {/* Trust Badges under buy button */}
+                <div className="flex items-center justify-center gap-1.5 text-[0.7rem] font-[family-name:var(--font-label)] text-muted-foreground text-center pt-1.5 border-t border-border/40 uppercase">
+                  <span>🔒 Pago seguro</span>
+                  <span>·</span>
+                  <span>🚚 Seguimiento del pedido</span>
+                  <span>·</span>
+                  <span>✅ Garantía</span>
+                </div>
+              </div>
             )}
           </div>
         </div>
@@ -98,28 +190,59 @@ const PlanCard = ({ plan, index }: { plan: Plan; index: number }) => {
 };
 
 const PricingFolderTabs = ({
-  note = "plain prices",
-  title = "Pricing",
+  note = "Oferta de Navidad",
+  title = "Elige tu pack",
   description,
   items = DEFAULT_ITEMS,
   ariaLabel,
   className,
-}: PricingFolderTabsProps) => (
-  <section aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
-    <div className="mx-auto w-[var(--container)]">
-      <NudgeHeader note={note} title={title} description={description} />
-      <div
-        className={cn(
-          "mx-auto mt-[clamp(2.5rem,5vw,4.5rem)] grid grid-cols-1 gap-[clamp(2rem,3vw,2.5rem)] lg:gap-[var(--gap)]",
-          items.length === 1 ? "max-w-[30rem]" : items.length === 2 || items.length === 4 ? "lg:grid-cols-2" : "lg:grid-cols-3",
-        )}
-      >
-        {items.map((plan, index) => (
-          <PlanCard key={index} plan={plan} index={index} />
-        ))}
+}: PricingFolderTabsProps) => {
+  const [selectedIndex, setSelectedIndex] = useState(1); // Default select Pack 2 (Más vendido)
+
+  return (
+    <section aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
+      <div className="mx-auto w-[var(--container)]">
+        <NudgeHeader note={note} title={title} description={description} />
+
+        {/* Quick selector buttons for mobile */}
+        <div className="mt-8 flex justify-center gap-2 sm:hidden px-2">
+          {items.map((item, idx) => (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => setSelectedIndex(idx)}
+              className={cn(
+                "flex-1 py-2 px-2 text-xs font-[family-name:var(--font-label)] font-bold rounded-lg border transition-all text-center",
+                selectedIndex === idx
+                  ? "bg-accent text-accent-foreground border-accent shadow-md"
+                  : "bg-card text-muted-foreground border-border"
+              )}
+            >
+              {item.label ?? `Pack ${idx + 1}`}
+              {idx === 1 && " 🔥"}
+            </button>
+          ))}
+        </div>
+
+        <div
+          className={cn(
+            "mx-auto mt-[clamp(2rem,5vw,4.5rem)] grid grid-cols-1 gap-[clamp(2rem,3vw,2.5rem)] lg:gap-[var(--gap)]",
+            items.length === 1 ? "max-w-[30rem]" : items.length === 2 || items.length === 4 ? "lg:grid-cols-2" : "lg:grid-cols-3",
+          )}
+        >
+          {items.map((plan, index) => (
+            <PlanCard
+              key={index}
+              plan={plan}
+              index={index}
+              isSelected={selectedIndex === index}
+              onSelect={() => setSelectedIndex(index)}
+            />
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 export default PricingFolderTabs;
