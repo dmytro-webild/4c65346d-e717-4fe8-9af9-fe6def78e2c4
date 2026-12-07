@@ -34,7 +34,7 @@ export default function HomePage() {
           ]}
           avatars={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-happy-european-woman-with-blonde-curly-hair-poses-with-pug-dog-being-glad-pet-owner-poses-making-memorable-photo-dressed-pink-casual-t-shirt-isolated-beige-background_273609-60879.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/portrait-happy-european-woman-with-blonde-curly-hair-poses-with-pug-dog-being-glad-pet-owner-poses-making-memorable-photo-dressed-pink-casual-t-shirt-isolated-beige-background_273609-60879.jpg?_wi=1",
               imageAlt: "woman holding pug dog"
             },
             {
@@ -99,7 +99,7 @@ export default function HomePage() {
             {
               title: "2. LANZA",
               description: "Lánzala lejos. El aire la mantiene plana mientras vuela a gran velocidad.",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-happy-european-woman-with-blonde-curly-hair-poses-with-pug-dog-being-glad-pet-owner-poses-making-memorable-photo-dressed-pink-casual-t-shirt-isolated-beige-background_273609-60879.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/portrait-happy-european-woman-with-blonde-curly-hair-poses-with-pug-dog-being-glad-pet-owner-poses-making-memorable-photo-dressed-pink-casual-t-shirt-isolated-beige-background_273609-60879.jpg?_wi=2",
               imageAlt: "flying frisbee disc toy for dog in park",
               tags: [
                 "Disco 23 cm",
