@@ -252,12 +252,12 @@ export default function HomePage() {
             },
             {
               title: "¿Cuánto tarda el envío y entrega?",
-              description: "El tiempo estimado de despacho y entrega es [COMPLETAR] a todo Chile.",
+              description: "El tiempo estimado de despacho y entrega es de 3 a 7 días hábiles  a todo Chile y Latinoamérica ",
               reactions: 4
             },
             {
               title: "¿Qué garantía tiene mi compra?",
-              description: "Garantía [COMPLETAR]. Contamos con pago seguro y número de seguimiento para tu tranquilidad.",
+              description: "Garantía [30 días]. Contamos con pago seguro y número de seguimiento para tu tranquilidad. Garantía de devolución del dinero o cambio de producto en caso de descontento o producto mal hecho ",
               reactions: 2
             },
             {
