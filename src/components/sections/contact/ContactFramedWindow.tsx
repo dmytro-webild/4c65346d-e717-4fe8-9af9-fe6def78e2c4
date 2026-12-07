@@ -30,7 +30,7 @@ type ContactFramedWindowProps = {
 };
 
 const defaults: Photo[] = [
-  { imageSrc: "https://images.pexels.com/photos/3797991/pexels-photo-3797991.jpeg?auto=compress&cs=tinysrgb&w=1400", imageAlt: "Sketches and a model on a desk" },
+  { imageSrc: "https://images.pexels.com/photos/3797991/pexels-photo-3797991.jpeg?auto=compress&cs=tinysrgb&w=1400&_wi=1", imageAlt: "Sketches and a model on a desk" },
   { imageSrc: "https://images.pexels.com/photos/9218551/pexels-photo-9218551.jpeg?auto=compress&cs=tinysrgb&w=1400", imageAlt: "Desk by a big window" },
 ];
 
