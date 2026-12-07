@@ -27,7 +27,11 @@ const POWER3_OUT: Ease = [0.215, 0.61, 0.355, 1];
 const decimalsOf = (value: number) => (String(value).split(".")[1] ?? "").length;
 
 const formatOdometer = (value: number | string, prefix = "", suffix = "") => {
-  if (typeof value === "string") return `${prefix}${value}${suffix}`;
+  if (typeof value === "string") {
+    const s = suffix && !value.endsWith(suffix) ? suffix : "";
+    const p = prefix && !value.startsWith(prefix) ? prefix : "";
+    return `${p}${value}${s}`;
+  }
   const decimals = decimalsOf(value);
   return `${prefix}${value.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}${suffix}`;
 };

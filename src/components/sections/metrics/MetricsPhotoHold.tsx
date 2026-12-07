@@ -10,7 +10,7 @@ import NudgeFrame from "@/components/kit/NudgeFrame";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Metric = { value: number; prefix?: string; suffix?: string; label: string };
+type Metric = { value: number | string; prefix?: string; suffix?: string; label: string };
 
 type MetricsPhotoHoldProps = {
   note?: string;
