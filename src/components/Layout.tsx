@@ -96,7 +96,7 @@ export default function Layout() {
                   href: "mailto:contacto@frisbeemagico.cl"
                 },
                 {
-                  text: "Garantía [COMPLETAR]",
+                  text: "Garantía [30 días]",
                   href: "#faq"
                 },
                 {
