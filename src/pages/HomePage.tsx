@@ -99,8 +99,8 @@ export default function HomePage() {
             {
               title: "2. LANZA",
               description: "Lánzala lejos. El aire la mantiene plana mientras vuela a gran velocidad.",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-happy-european-woman-with-blonde-curly-hair-poses-with-pug-dog-being-glad-pet-owner-poses-making-memorable-photo-dressed-pink-casual-t-shirt-isolated-beige-background_273609-60879.jpg?_wi=2",
-              imageAlt: "flying frisbee disc toy for dog in park",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796682065696-jj6oa8y7.jpg",
+              imageAlt: "Pelota Frisbee Mágica - Lanza",
               tags: [
                 "Disco 23 cm",
                 "Vuelo estable",
