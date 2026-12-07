@@ -55,7 +55,7 @@ export default function HomePage() {
           imageAlt="dog lying down with ball toy"
           items={[
             {
-              value: 100,
+              value: "99%",
               suffix: "%",
               label: "Juego activo"
             },
