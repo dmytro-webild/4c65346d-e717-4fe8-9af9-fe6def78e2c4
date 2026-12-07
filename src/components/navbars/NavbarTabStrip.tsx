@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 import { useKitMotion } from "@/components/kit/kitMotion";
+import CountdownBanner from "@/components/ui/CountdownBanner";
 
 type NavItem = { name: string; href: string };
 type Button = { text: string; href: string };
@@ -90,8 +91,9 @@ const NavbarTabStrip = ({
         ))}
       </motion.div>
 
-      <motion.nav aria-label="Main" {...fade} style={{ y: barY }} className="fixed inset-x-0 top-0 z-50 h-[3rem] border-b border-border bg-background text-foreground">
-        <div className="flex h-full items-stretch justify-between">
+      <motion.nav aria-label="Main" {...fade} style={{ y: barY }} className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background text-foreground">
+        <CountdownBanner targetDate="2026-12-25T23:59:59" label="🎄 Oferta de Navidad finaliza en [FECHA Y HORA]:" />
+        <div className="flex h-[3rem] items-stretch justify-between">
           <div className="flex min-w-0 items-stretch">
             <a href="#" aria-label={brand} className="flex min-w-0 items-center px-[1rem]">
               {logo}

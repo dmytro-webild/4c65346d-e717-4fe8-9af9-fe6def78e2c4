@@ -1,7 +1,7 @@
-import { motion, useReducedMotion } from "motion/react";
+import { useState } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { useKitMotion } from "@/components/kit/kitMotion";
 import NudgeHeader from "@/components/kit/NudgeHeader";
 import Media from "@/components/kit/Media";
 
@@ -23,126 +23,168 @@ type FaqCommentThreadsProps = {
 };
 
 const AVATARS = [
-  "bg-[color-mix(in_srgb,var(--secondary)_45%,var(--background))]",
-  "bg-[color-mix(in_srgb,var(--tint-3)_45%,var(--background))]",
-  "bg-[color-mix(in_srgb,var(--tint-1)_45%,var(--background))]",
-  "bg-[color-mix(in_srgb,var(--accent)_45%,var(--background))]",
+  "bg-secondary text-secondary-foreground",
+  "bg-[var(--tint-3)] text-secondary-foreground",
+  "bg-[var(--tint-1)] text-secondary-foreground",
+  "bg-accent text-accent-foreground",
 ];
 
 const CHIPS = [
-  "border-secondary bg-[color-mix(in_srgb,var(--secondary)_15%,var(--background))] text-secondary",
-  "border-[var(--tint-3)] bg-[color-mix(in_srgb,var(--tint-3)_15%,var(--background))] text-[var(--tint-3)]",
-  "border-[var(--tint-1)] bg-[color-mix(in_srgb,var(--tint-1)_15%,var(--background))] text-[var(--tint-1)]",
-  "border-accent bg-[color-mix(in_srgb,var(--accent)_15%,var(--background))] text-accent",
+  "border-secondary bg-secondary/15 text-secondary",
+  "border-[var(--tint-3)] bg-[var(--tint-3)]/15 text-[var(--tint-3)]",
+  "border-[var(--tint-1)] bg-[var(--tint-1)]/15 text-[var(--tint-1)]",
+  "border-accent bg-accent/15 text-accent",
 ];
 
-const Reaction = ({ index }: { index: number }) => {
-  const kind = index % 4;
-  if (kind === 0)
-    return (
-      <svg viewBox="0 0 16 16" aria-hidden="true" className="size-[0.875rem] fill-current">
-        <path d="M2 7h3v7H2zM6 7l3-5c1.2 0 1.8.8 1.5 2L10 6.5h3.2c.9 0 1.5.8 1.3 1.7l-1.1 4.6c-.2.7-.8 1.2-1.5 1.2H6z" />
-      </svg>
-    );
-  if (kind === 1)
-    return (
-      <svg viewBox="0 0 16 16" aria-hidden="true" className="size-[0.875rem]">
-        <circle cx="8" cy="8" r="7" className="fill-current" />
-        <path d="M5 9.5c1.6 1.8 4.4 1.8 6 0" fill="none" stroke="var(--background)" strokeWidth="1.4" strokeLinecap="round" />
-        <circle cx="5.8" cy="6.2" r="0.9" fill="var(--background)" />
-        <circle cx="10.2" cy="6.2" r="0.9" fill="var(--background)" />
-      </svg>
-    );
-  if (kind === 2)
-    return (
-      <svg viewBox="0 0 16 16" aria-hidden="true" className="size-[0.875rem]" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path d="M2 13a6 6 0 0 1 12 0M4.5 13a3.5 3.5 0 0 1 7 0M7 13a1 1 0 0 1 2 0" />
-      </svg>
-    );
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden="true" className="size-[0.875rem]">
-      <rect x="3" y="3" width="10" height="10" transform="rotate(45 8 8)" className="fill-current" />
-      <path d="M8 5.2v3.4M8 10.4v.4" stroke="var(--background)" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  );
-};
+const DEFAULT_ITEMS: Question[] = [
+  {
+    title: "¿Es resistente para cualquier perro?",
+    description: "Está fabricado en plástico ABS suave y flexible con resorte interno. Úsala siempre con supervisión.",
+    reactions: 5,
+  },
+  {
+    title: "¿Cuáles son las medidas del juguete?",
+    description: "Mide aproximadamente 17 cm de diámetro como pelota y 23 cm como disco frisbee.",
+    reactions: 3,
+  },
+  {
+    title: "¿Cuánto tarda el envío y entrega?",
+    description: "El tiempo estimado de despacho y entrega es de 24 a 48 horas a todo Chile.",
+    reactions: 4,
+  },
+  {
+    title: "¿Qué garantía tiene mi compra?",
+    description: "Garantía de satisfacción de 30 días. Contamos con pago seguro y número de seguimiento para tu tranquilidad.",
+    reactions: 2,
+  },
+  {
+    title: "¿Cómo funciona el sistema 2 en 1?",
+    description: "Se aplasta al presionar la superficie, se lanza como disco volador y se transforma en pelota en pleno vuelo.",
+    reactions: 6,
+  },
+];
 
 const FaqCommentThreads = ({
-  note,
-  title = "FAQ",
+  note = "Preguntas Frecuentes",
+  title = "Antes de comprar",
   description,
-  headerLabel = "Question",
-  askerLabel = "Visitor",
-  avatarSrc = "https://images.pexels.com/photos/36510739/pexels-photo-36510739.jpeg?auto=compress&cs=tinysrgb&w=200",
-  avatarAlt = "Studio lead",
-  items = [
-    { title: "Do you design websites, or only digital products?", description: "Both. Next to app and dashboard work we design and build marketing sites, with a story first and visuals second." },
-    { title: "What does a project with Bramble look like?", description: "A short discovery week, then design in two week sprints with a live prototype you can click at every review." },
-    { title: "Do you build design systems, or just screens?", description: "Systems, whenever the product will outlive the launch. A shared library and tokens are what let your team keep shipping." },
-    { title: "How soon can we start?", description: "We usually book four to six weeks ahead. Small brand projects can sometimes slot in sooner." },
-  ],
+  headerLabel = "Pregunta",
+  askerLabel = "Verificado",
+  avatarSrc = "https://img.b2bpic.net/free-photo/side-view-smiling-young-man-having-fun-with-his-dog-garden_23-2147902075.jpg",
+  avatarAlt = "Side view of a smiling young man having fun with his dog in garden",
+  items = DEFAULT_ITEMS,
   ariaLabel,
   className,
 }: FaqCommentThreadsProps) => {
   const reduce = useReducedMotion();
-  const { ease, base } = useKitMotion();
-  const columns = [0, 1].map((side) => items.map((item, index) => ({ item, index })).filter(({ index }) => index % 2 === side));
+  const [openIndices, setOpenIndices] = useState<number[]>([0]);
+
+  const toggleAccordion = (index: number) => {
+    setOpenIndices((prev) =>
+      prev.includes(index) ? prev.filter((i) => i !== index) : [...prev, index]
+    );
+  };
 
   return (
     <section aria-label={ariaLabel ?? title ?? "FAQ"} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
-      <div className="mx-auto w-[var(--container)]">
+      <div className="mx-auto w-[var(--container)] max-w-[52rem]">
         <NudgeHeader note={note} title={title} description={description} />
-        <div className="mt-[clamp(2.5rem,5vw,4.5rem)] flex flex-col gap-[clamp(1.5rem,3vw,2.5rem)] lg:flex-row lg:items-start lg:gap-[clamp(2rem,6vw,9.5rem)]">
-          {columns.map((column, side) => (
-            <div key={side} className={`contents lg:flex lg:min-w-0 lg:flex-1 lg:flex-col lg:gap-[clamp(2rem,6vw,7rem)] ${side === 1 ? "lg:mt-[6rem]" : ""}`}>
-              {column.map(({ item, index }) => {
-                const tone = index % AVATARS.length;
-                const rest = side === 0 ? -8 : 8;
-                return (
-                  <motion.div
-                    key={`${item.title}-${index}`}
-                    style={{ order: index }}
-                    initial="hidden"
-                    whileInView="shown"
-                    viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-                    variants={{
-                      hidden: { scale: 0.6, rotate: rest, opacity: 0 },
-                      shown: { scale: 1, rotate: 0, opacity: 1, transition: reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 18 } },
-                    }}
-                    className="flex flex-col gap-[1rem] rounded-[var(--radius-card)] bg-background p-[1rem] shadow-lg ring-1 ring-border"
-                  >
-                    <p className="border-b border-border pb-[0.875rem] pt-[0.25rem] text-[length:var(--text-small)] leading-none text-muted-foreground">{headerLabel}</p>
-                    <div className="flex gap-[1rem]">
-                      <div aria-hidden="true" className={`flex size-[3rem] shrink-0 items-center justify-center rounded-full text-foreground ${AVATARS[tone]}`}>
-                        <svg viewBox="0 0 16 16" className="size-[1.125rem] fill-current">
-                          <circle cx="8" cy="5" r="3" />
-                          <path d="M2.5 15c0-3.3 2.4-5.5 5.5-5.5s5.5 2.2 5.5 5.5z" />
-                        </svg>
+
+        <div className="mt-[clamp(2rem,4vw,3.5rem)] flex flex-col gap-3.5">
+          {items.map((item, index) => {
+            const tone = index % AVATARS.length;
+            const isOpen = openIndices.includes(index);
+
+            return (
+              <motion.div
+                key={`${item.title}-${index}`}
+                initial="hidden"
+                whileInView="shown"
+                viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+                variants={{
+                  hidden: { y: 20, opacity: 0 },
+                  shown: { y: 0, opacity: 1, transition: reduce ? { duration: 0 } : { duration: 0.4, delay: index * 0.05 } },
+                }}
+                className={cn(
+                  "flex flex-col rounded-[var(--radius-card)] bg-card border transition-all overflow-hidden shadow-sm",
+                  isOpen ? "border-accent ring-1 ring-accent/40" : "border-border hover:border-border/80"
+                )}
+              >
+                {/* Accordion Header Button */}
+                <button
+                  type="button"
+                  onClick={() => toggleAccordion(index)}
+                  aria-expanded={isOpen}
+                  className="w-full text-left p-4 sm:p-5 flex items-start justify-between gap-3.5 cursor-pointer focus:outline-none"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div aria-hidden="true" className={`flex size-9 shrink-0 items-center justify-center font-[family-name:var(--font-label)] text-xs font-bold uppercase ${AVATARS[tone]}`}>
+                      Q{index + 1}
+                    </div>
+
+                    <div className="flex flex-col min-w-0">
+                      <div className="flex items-center gap-2 mb-0.5 flex-wrap">
+                        <span className="font-[family-name:var(--font-label)] text-[0.7rem] uppercase tracking-wider text-accent font-semibold">
+                          {headerLabel} #{index + 1}
+                        </span>
+                        <span className="text-muted-foreground/40">•</span>
+                        <span className="font-[family-name:var(--font-label)] text-[0.7rem] uppercase text-muted-foreground">
+                          {askerLabel}
+                        </span>
+                        {item.reactions && (
+                          <div className={`flex items-center gap-1 border px-1.5 py-0.2 rounded text-[0.65rem] font-[family-name:var(--font-label)] uppercase font-bold ${CHIPS[tone]}`}>
+                            <span>★</span>
+                            <span>{item.reactions}</span>
+                          </div>
+                        )}
                       </div>
-                      <div className="flex min-w-0 flex-col items-start gap-[0.5rem]">
-                        <p className="font-[family-name:var(--font-label)] text-[length:var(--text-label)] leading-none text-muted-foreground">{askerLabel}</p>
-                        <h3 className="text-balance font-[family-name:var(--font-body)] text-[length:max(var(--text-body-lg),calc(var(--text-h3)*0.6))] font-medium leading-[1.3] tracking-[-0.02em]">{item.title}</h3>
-                        <div className={`mt-[0.25rem] flex items-center gap-[0.375rem] border-[1.5px] px-[0.375rem] py-[0.25rem] ${CHIPS[tone]}`}>
-                          <Reaction index={tone} />
-                          <p className="font-[family-name:var(--font-label)] text-[length:var(--text-small)] leading-none text-foreground">{item.reactions ?? 1}</p>
+                      <h3 className="font-[family-name:var(--font-body)] text-[length:max(var(--text-body-lg),1.125rem)] font-medium leading-[1.3] text-foreground">
+                        {item.title}
+                      </h3>
+                    </div>
+                  </div>
+
+                  {/* Accordion Expand Icon */}
+                  <div className="shrink-0 pt-1 text-muted-foreground">
+                    <motion.div
+                      animate={{ rotate: isOpen ? 180 : 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="size-6 flex items-center justify-center bg-background border border-border"
+                    >
+                      <svg viewBox="0 0 16 16" className="size-3.5 fill-current" aria-hidden="true">
+                        <path d="M3.72 5.72a.75.75 0 0 1 1.06 0L8 8.94l3.22-3.22a.75.75 0 1 1 1.06 1.06l-3.75 3.75a.75.75 0 0 1-1.06 0L3.72 6.78a.75.75 0 0 1 0-1.06z" />
+                      </svg>
+                    </motion.div>
+                  </div>
+                </button>
+
+                {/* Accordion Content */}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3, ease: [0.19, 1, 0.22, 1] }}
+                    >
+                      <div className="px-4 pb-5 sm:px-5 sm:pb-6 pt-2 border-t border-border/40 flex items-start gap-3 bg-background/30">
+                        <Media
+                          src={avatarSrc}
+                          alt={avatarAlt}
+                          loading="lazy"
+                          decoding="async"
+                          className="size-8 shrink-0 rounded-full object-cover mt-1 border border-border"
+                        />
+                        <div className="flex-1 text-[length:var(--text-body)] leading-[1.5] text-muted-foreground bg-card p-3.5 border border-border/60">
+                          {item.description}
                         </div>
                       </div>
-                    </div>
-                    <div className="mt-[0.5rem] flex gap-[1rem]">
-                      <Media src={avatarSrc} alt={avatarAlt} loading="lazy" decoding="async" className="size-[3rem] shrink-0 rounded-full object-cover" />
-                      <motion.p
-                        variants={{ hidden: { opacity: 0, clipPath: "inset(0 100% 0 0)" }, shown: { opacity: 1, clipPath: "inset(0 0% 0 0)" } }}
-                        transition={reduce ? { duration: 0 } : { duration: base, ease, delay: 0.3 }}
-                        className="kit-card min-w-0 flex-1 p-[1rem] text-[length:var(--text-body)] leading-[1.5]"
-                      >
-                        {item.description}
-                      </motion.p>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-          ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -150,3 +192,4 @@ const FaqCommentThreads = ({
 };
 
 export default FaqCommentThreads;
+
