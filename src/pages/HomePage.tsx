@@ -86,8 +86,8 @@ export default function HomePage() {
             {
               title: "1. PRESIONA",
               description: "Presiona el centro hacia abajo para aplanar la pelota y formar el disco.",
-              imageSrc: "photo://blue and yellow magic frisbee ball pressed flat",
-              imageAlt: "Pelota frisbee aplanada como disco",
+              imageSrc: "https://img.b2bpic.net/free-photo/colorful-pop-it-toy-background-close-up_58702-5379.jpg",
+              imageAlt: "Colorful pop it toy over background - Close up",
               tags: [
                 "Plástico ABS suave",
                 "Resorte interno",
@@ -99,8 +99,8 @@ export default function HomePage() {
             {
               title: "2. LANZA",
               description: "Lánzala lejos. El aire la mantiene plana mientras vuela a gran velocidad.",
-              imageSrc: "photo://flying frisbee disc toy for dog in park",
-              imageAlt: "Disco frisbee volando en el parque",
+              imageSrc: "https://img.b2bpic.net/free-photo/portrait-happy-european-woman-with-blonde-curly-hair-poses-with-pug-dog-being-glad-pet-owner-poses-making-memorable-photo-dressed-pink-casual-t-shirt-isolated-beige-background_273609-60879.jpg",
+              imageAlt: "flying frisbee disc toy for dog in park",
               tags: [
                 "Disco 23 cm",
                 "Vuelo estable",
@@ -112,8 +112,8 @@ export default function HomePage() {
             {
               title: "3. ATRAPA",
               description: "En pleno vuelo, el resorte la vuelve a transformar en pelota saltarina.",
-              imageSrc: "photo://dog playing with blue and yellow bouncing ball toy",
-              imageAlt: "Perro atrapando la pelota saltarina",
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-beautiful-dachshund-dog-with-chewing-toy_23-2149202502.jpg",
+              imageAlt: "Close up on beautiful dachshund dog with chewing toy",
               tags: [
                 "Pelota 17 cm",
                 "Azul y amarillo",
