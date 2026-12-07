@@ -31,7 +31,7 @@ const DEFAULT_TOY_PHOTOS = [
     imageAlt: "blue and yellow magic frisbee ball toy for dogs",
   },
   {
-    imageSrc: "https://images.pexels.com/photos/3797991/pexels-photo-3797991.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    imageSrc: "https://images.pexels.com/photos/3797991/pexels-photo-3797991.jpeg?auto=compress&cs=tinysrgb&w=1400&_wi=2",
     imageAlt: "flying frisbee disc toy in mid air for dog",
   },
   {
