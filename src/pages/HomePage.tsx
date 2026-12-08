@@ -57,7 +57,7 @@ export default function HomePage() {
               title: "1. Sobrepeso por sedentarismo",
               text: "La falta de actividad física causa sobrepeso y aletargamiento. Frisbee Mágico motiva carreras intensas y saltos, quemando calorías y manteniendo el peso ideal de tu perro.",
               meta: "Solución: Ejercicio activo y control de peso",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796691719359-vpxgiavb.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796691719359-vpxgiavb.jpg?_wi=2",
               imageAlt: "Perro descansando en su cama por sedentarismo"
             },
             {
