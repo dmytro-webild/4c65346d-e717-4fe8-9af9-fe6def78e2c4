@@ -8,16 +8,24 @@ type NudgeHeaderProps = {
   title?: string;
   description?: string;
   align?: "center" | "left";
-  tone?: "page" | "deep";
+  tone?: "page" | "deep" | "accent" | "teal" | "turquoise" | "aqua" | string;
+  descriptionClassName?: string;
   className?: string;
 };
 
-const NudgeHeader = ({ note, title = "Featured works", description, align = "center", tone = "page", className = "" }: NudgeHeaderProps) => {
+const NudgeHeader = ({ note, title = "Featured works", description, align = "center", tone = "page", descriptionClassName, className = "" }: NudgeHeaderProps) => {
   const reduce = useReducedMotion();
   const { ease, base } = useKitMotion();
   const words = title.split(/\s+/).filter(Boolean);
   const centered = align === "center";
-  const stickyTone = tone === "deep" ? "bg-secondary text-secondary-foreground" : "bg-muted text-foreground";
+  const stickyTone =
+    tone === "deep"
+      ? "bg-secondary text-secondary-foreground"
+      : tone === "accent" || tone === "teal" || tone === "turquoise" || tone === "aqua"
+      ? "bg-accent text-accent-foreground"
+      : tone && (tone.includes("bg-") || tone.includes("text-"))
+      ? tone
+      : "bg-muted text-foreground";
   return (
     <motion.div
       initial="hidden"
@@ -67,7 +75,7 @@ const NudgeHeader = ({ note, title = "Featured works", description, align = "cen
         <motion.p
           variants={{ hidden: { scale: 0.6, rotate: -8, opacity: 0 }, shown: { scale: 1, rotate: -2, opacity: 1 } }}
           transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 16, delay: 0.25 }}
-          className={`mt-[0.5rem] max-w-[24rem] px-[1rem] py-[0.75rem] text-[length:var(--text-body)] leading-[1.4] text-balance ${stickyTone}`}
+          className={`mt-[0.5rem] max-w-[24rem] px-[1rem] py-[0.75rem] text-[length:var(--text-body)] leading-[1.4] text-balance ${stickyTone} ${descriptionClassName ?? ""}`}
         >
           {description}
         </motion.p>

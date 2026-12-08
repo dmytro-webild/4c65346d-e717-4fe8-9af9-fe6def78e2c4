@@ -52,6 +52,7 @@ export default function HomePage() {
           note="Problemáticas que soluciona"
           title="Problemas que resuelve"
           description="Descubre cómo Frisbee Mágico soluciona el aburrimiento, sobrepeso y estrés de tu mascota."
+          tone="accent"
           items={[
             {
               title: "1. Sobrepeso por sedentarismo",
