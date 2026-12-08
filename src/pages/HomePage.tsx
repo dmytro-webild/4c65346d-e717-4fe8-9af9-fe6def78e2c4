@@ -22,7 +22,7 @@ export default function HomePage() {
             "Oferta de Navidad $24.990",
             "Transformable pelota a frisbee"
           ]}
-          status="Envíos a todo Chile"
+          status="Envíos a todo Chile y latam "
           description="Pelota transformable 2 en 1 para tu perro. Úsala siempre con supervisión."
           primaryButton={{
             text: "Ver ofertas",
