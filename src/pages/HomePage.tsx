@@ -185,7 +185,7 @@ export default function HomePage() {
               description: "Precio normal $29.990",
               features: [
                 "Azul con amarillo",
-                "Envío: [COMPLETAR]",
+                "Envío: [$3.000CLP]",
                 "Pago seguro"
               ],
               button: {
@@ -201,7 +201,7 @@ export default function HomePage() {
               description: "El pack más vendido",
               features: [
                 "2 Frisbees Azul/Amarillo",
-                "Envío: [COMPLETAR]",
+                "Envío: [GRATIS]",
                 "Ahorro inmediato"
               ],
               button: {
@@ -217,7 +217,7 @@ export default function HomePage() {
               description: "El mayor descuento",
               features: [
                 "3 Frisbees Azul/Amarillo",
-                "Envío: [COMPLETAR]",
+                "Envío: [1.000CLP]",
                 "Máximo ahorro"
               ],
               button: {
