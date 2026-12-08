@@ -60,8 +60,8 @@ const DEFAULT_ITEMS: TiltedQuotePairItem[] = [
     title: "5. Falta de estimulación mental",
     text: "Los juguetes comunes pierden el interés rápidamente. Al transformarse en pleno vuelo de disco a pelota saltarina, agudiza los reflejos y coordinación de tu mascota.",
     meta: "Solución: Reflejos y agilidad mental",
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796682065696-jj6oa8y7.jpg",
-    imageAlt: "Frisbee Mágico volando en el parque",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796757514154-6te4jwoz.jpg?_wi=1",
+    imageAlt: "Perro ejercitando la mente y reflejos",
   },
 ];
 
