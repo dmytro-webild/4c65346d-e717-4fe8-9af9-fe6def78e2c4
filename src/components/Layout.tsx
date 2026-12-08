@@ -17,6 +17,10 @@ export default function Layout() {
               href: "#hero"
             },
             {
+              name: "Soluciones",
+              href: "#testimonial"
+            },
+            {
               name: "Beneficios",
               href: "#metrics"
             },
@@ -27,10 +31,6 @@ export default function Layout() {
             {
               name: "Ofertas",
               href: "#pricing"
-            },
-            {
-              name: "Soluciones",
-              href: "#testimonial"
             },
             {
               name: "Preguntas",
@@ -67,6 +67,10 @@ export default function Layout() {
                   href: "#hero"
                 },
                 {
+                  text: "Soluciones",
+                  href: "#testimonial"
+                },
+                {
                   text: "Beneficios",
                   href: "#metrics"
                 },
@@ -77,10 +81,6 @@ export default function Layout() {
                 {
                   text: "Packs en oferta",
                   href: "#pricing"
-                },
-                {
-                  text: "Soluciones",
-                  href: "#testimonial"
                 },
                 {
                   text: "Preguntas frecuentes",
