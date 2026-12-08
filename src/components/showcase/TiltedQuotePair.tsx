@@ -53,8 +53,8 @@ const DEFAULT_ITEMS: TiltedQuotePairItem[] = [
     title: "4. Conducta destructiva y destrozos",
     text: "Morder muebles, ropa o calzado surge por estrés y aburrimiento. Este juguete de plástico ABS suave y flexible redirige la mordida hacia un objeto seguro.",
     meta: "Solución: Protección del hogar y mordida segura",
-    imageSrc: "https://img.b2bpic.net/free-photo/woman-her-two-labradors-playing-with-ball-grass-park_23-2148045793.jpg",
-    imageAlt: "Woman and her two labradors playing with ball in grass at park",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796693487632-phyzefuu.jpg?_wi=1",
+    imageAlt: "Perro evitando conducta destructiva jugando de forma segura",
   },
   {
     title: "5. Falta de estimulación mental",

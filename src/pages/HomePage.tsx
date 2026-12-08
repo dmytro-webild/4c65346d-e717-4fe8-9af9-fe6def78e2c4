@@ -78,8 +78,8 @@ export default function HomePage() {
               title: "4. Conducta destructiva y destrozos",
               text: "Morder muebles, ropa o calzado surge por estrés y aburrimiento. Este juguete de plástico ABS suave y flexible redirige la mordida hacia un objeto seguro.",
               meta: "Solución: Protección del hogar y mordida segura",
-              imageSrc: "https://img.b2bpic.net/free-photo/handsome-young-male-casual-outfit-playing-with-cute-dog-while-sitting-near-lake-boy-wearing-blue-shirt-white-jeans-shorts_1157-50530.jpg",
-              imageAlt: "Perro jugando de manera segura con su juguete"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796693487632-phyzefuu.jpg?_wi=2",
+              imageAlt: "Perro evitando conducta destructiva jugando de forma segura"
             },
             {
               title: "5. Falta de estimulación mental",
