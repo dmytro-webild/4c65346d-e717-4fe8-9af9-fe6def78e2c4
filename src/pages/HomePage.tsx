@@ -2,7 +2,7 @@ import HeroCanvasName from "@/components/sections/hero/HeroCanvasName";
 import MetricsPhotoHold from "@/components/sections/metrics/MetricsPhotoHold";
 import ServicesCanvasBoard from "@/components/sections/features/ServicesCanvasBoard";
 import PricingFolderTabs from "@/components/sections/pricing/PricingFolderTabs";
-import TestimonialCommentCards from "@/components/sections/testimonial/TestimonialCommentCards";
+import TiltedQuotePair from "@/components/showcase/TiltedQuotePair";
 import FaqCommentThreads from "@/components/sections/faq/FaqCommentThreads";
 import ContactFramedWindow from "@/components/sections/contact/ContactFramedWindow";
 import LoaderTypingBubble from "@/components/loaders/LoaderTypingBubble";
@@ -184,53 +184,48 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="testimonial" data-webild-section="TestimonialCommentCards" data-webild-section-id="TestimonialCommentCards-1" data-section="testimonial">
-        <TestimonialCommentCards
-          note="Opiniones"
-          title="Dueños felices"
+      <div id="testimonial" data-webild-section="TiltedQuotePair" data-webild-section-id="TiltedQuotePair-1" data-section="testimonial">
+        <TiltedQuotePair
+          note="Problemáticas que soluciona"
+          title="Problemas que resuelve"
+          description="Descubre cómo Frisbee Mágico soluciona el aburrimiento, sobrepeso y estrés de tu mascota."
           items={[
             {
-              quote: "A mi perro le encantó. Pasa horas corriendo tras el frisbee y se entretiene solo. Excelente opción para esta Navidad.",
-              name: "Carlos Herrera",
-              company: "Santiago",
-              imageSrc: "https://img.b2bpic.net/free-photo/handsome-young-male-casual-outfit-playing-with-cute-dog-while-sitting-near-lake-boy-wearing-blue-shirt-white-jeans-shorts_1157-50530.jpg",
-              imageAlt: "Handsome young male in casual outfit playing with cute dog while sitting near the lake. Boy wearing blue shirt and white jeans shorts",
-              count: 5
+              title: "1. Sobrepeso por sedentarismo",
+              text: "La falta de actividad física causa sobrepeso y aletargamiento. Frisbee Mágico motiva carreras intensas y saltos, quemando calorías y manteniendo el peso ideal de tu perro.",
+              meta: "Solución: Ejercicio activo y control de peso",
+              imageSrc: "https://img.b2bpic.net/free-photo/lateral-view-funny-dog-looking-bone_23-2148366844.jpg",
+              imageAlt: "Perro jugando alegremente al aire libre"
             },
             {
-              quote: "Increíble cómo cambia de forma en pleno vuelo. Mi perrita libera toda su energía y descansa feliz en la tarde.",
-              name: "Valeria Romero",
-              company: "Viña del Mar",
-              imageSrc: "https://img.b2bpic.net/free-photo/pretty-asian-housewife-carries-pedigree-dog-hands-expresses-love-pet-hugs-puppy-wears-casual-jumper-stands-with-furry-shiba-inu-isolated-pink-background_273609-34191.jpg",
-              imageAlt: "Pretty Asian housewife carries pedigree dog on hands, expresses love to pet, hugs puppy, wears casual jumper, stands with furry shiba inu, isolated over pink background.",
-              count: 5
+              title: "2. Hiperactividad y exceso de energía",
+              text: "Sin un juego estimulante acumulan energía e inquietud. Su mecanismo 2 en 1 (pelota y disco volador) mantiene su mente alerta y canaliza su fuerza de forma saludable.",
+              meta: "Solución: Liberación sana de energía",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796688913660-k0qjkbhp.jpg",
+              imageAlt: "Perro atrapando la pelota azul"
             },
             {
-              quote: "Muy práctico para llevar al parque. Mis muebles quedaron a salvo porque ahora quema su estrés jugando afuera.",
-              name: "Diego Morales",
-              company: "Concepción",
-              imageSrc: "https://img.b2bpic.net/free-photo/side-view-owner-sitting-couch-with-dog_23-2150264996.jpg",
-              imageAlt: "Side view owner sitting on couch with dog",
-              count: 5
-            },
-            {
-              quote: "El mejor regalo de Navidad. El material flexible resiste muy bien y la usamos siempre con supervisión en la plaza.",
-              name: "Andrea Navarro",
-              company: "Temuco",
-              imageSrc: "https://img.b2bpic.net/free-photo/adorable-chihuahua-dog-with-female-owner_23-2149880100.jpg",
-              imageAlt: "Adorable chihuahua dog with female owner",
-              count: 5
-            },
-            {
-              quote: "Llegó super rápido. A mi perro le fascina la transformación de pelota a frisbee. La lleva a todos lados.",
-              name: "Pablo Torres",
-              company: "Antofagasta",
+              title: "3. Soledad y aburrimiento en casa",
+              text: "Quedarse solo durante el día provoca aburrimiento y tristeza. Su diseño dinámico despierta el instinto de juego autónomo e interactivo para mantenerse entretenido.",
+              meta: "Solución: Entretenimiento constante",
               imageSrc: "https://img.b2bpic.net/free-photo/man-playing-with-dog_23-2148518238.jpg",
-              imageAlt: "Man playing with dog",
-              count: 5
+              imageAlt: "Dueño jugando felizmente con su perro"
+            },
+            {
+              title: "4. Conducta destructiva y destrozos",
+              text: "Morder muebles, ropa o calzado surge por estrés y aburrimiento. Este juguete de plástico ABS suave y flexible redirige la mordida hacia un objeto seguro.",
+              meta: "Solución: Protección del hogar y mordida segura",
+              imageSrc: "https://img.b2bpic.net/free-photo/handsome-young-male-casual-outfit-playing-with-cute-dog-while-sitting-near-lake-boy-wearing-blue-shirt-white-jeans-shorts_1157-50530.jpg",
+              imageAlt: "Perro jugando de manera segura con su juguete"
+            },
+            {
+              title: "5. Falta de estimulación mental",
+              text: "Los juguetes comunes pierden el interés rápidamente. Al transformarse en pleno vuelo de disco a pelota saltarina, agudiza los reflejos y coordinación de tu mascota.",
+              meta: "Solución: Reflejos y agilidad mental",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796682065696-jj6oa8y7.jpg",
+              imageAlt: "Frisbee Mágico volando en el parque"
             }
           ]}
-          cardLabel="Reseña"
         />
       </div>
 

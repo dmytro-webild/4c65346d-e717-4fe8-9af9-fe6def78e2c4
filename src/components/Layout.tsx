@@ -29,7 +29,7 @@ export default function Layout() {
               href: "#pricing"
             },
             {
-              name: "Opiniones",
+              name: "Soluciones",
               href: "#testimonial"
             },
             {
@@ -79,7 +79,7 @@ export default function Layout() {
                   href: "#pricing"
                 },
                 {
-                  text: "Opiniones",
+                  text: "Soluciones",
                   href: "#testimonial"
                 },
                 {
