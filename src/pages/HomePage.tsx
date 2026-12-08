@@ -273,16 +273,16 @@ export default function HomePage() {
           chip="Navidad"
           images={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/high-angle-shot-huntaway-puppy-grass-with-blue-leash_181624-42203.jpg",
-              imageAlt: "High angle shot of a Huntaway puppy on the grass with a blue leash"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796757817565-4t911eyi.jpg",
+              imageAlt: "Pelota frisbee mágica azul transformable"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/back-view-woman-with-cute-dog_23-2149901499.jpg",
-              imageAlt: "Back view woman with cute dog"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796757817567-soo4d09h.jpg",
+              imageAlt: "Perro atrapando el frisbee mágico en el aire"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/cute-bulldog-lifestyle_23-2151765752.jpg",
-              imageAlt: "Cute bulldog lifestyle"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796757817568-jn0vqegc.jpg",
+              imageAlt: "Entrega a domicilio del paquete de frisbee mágico"
             }
           ]}
           nameLabel="Nombre"
