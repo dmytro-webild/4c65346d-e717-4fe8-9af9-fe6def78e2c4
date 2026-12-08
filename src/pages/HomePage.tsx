@@ -51,7 +51,7 @@ export default function HomePage() {
         <MetricsPhotoHold
           note="Salud y diversión"
           title="Diversión y salud"
-          imageSrc="https://img.b2bpic.net/free-photo/lateral-view-funny-dog-looking-bone_23-2148366844.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/lateral-view-funny-dog-looking-bone_23-2148366844.jpg?_wi=1"
           imageAlt="dog lying down with ball toy"
           items={[
             {
@@ -99,7 +99,7 @@ export default function HomePage() {
             {
               title: "2. LANZA",
               description: "Lánzala lejos. El aire la mantiene plana mientras vuela a gran velocidad.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796682065696-jj6oa8y7.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796682065696-jj6oa8y7.jpg?_wi=1",
               imageAlt: "Pelota Frisbee Mágica - Lanza",
               tags: [
                 "Disco 23 cm",
@@ -112,7 +112,7 @@ export default function HomePage() {
             {
               title: "3. ATRAPA",
               description: "En pleno vuelo, el resorte la vuelve a transformar en pelota saltarina.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796688913660-k0qjkbhp.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796688913660-k0qjkbhp.jpg?_wi=1",
               imageAlt: "Perro jugando con la pelota azul de juguete",
               tags: [
                 "Pelota 17 cm",
@@ -194,14 +194,14 @@ export default function HomePage() {
               title: "1. Sobrepeso por sedentarismo",
               text: "La falta de actividad física causa sobrepeso y aletargamiento. Frisbee Mágico motiva carreras intensas y saltos, quemando calorías y manteniendo el peso ideal de tu perro.",
               meta: "Solución: Ejercicio activo y control de peso",
-              imageSrc: "https://img.b2bpic.net/free-photo/lateral-view-funny-dog-looking-bone_23-2148366844.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/lateral-view-funny-dog-looking-bone_23-2148366844.jpg?_wi=2",
               imageAlt: "Perro jugando alegremente al aire libre"
             },
             {
               title: "2. Hiperactividad y exceso de energía",
               text: "Sin un juego estimulante acumulan energía e inquietud. Su mecanismo 2 en 1 (pelota y disco volador) mantiene su mente alerta y canaliza su fuerza de forma saludable.",
               meta: "Solución: Liberación sana de energía",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796688913660-k0qjkbhp.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796688913660-k0qjkbhp.jpg?_wi=2",
               imageAlt: "Perro atrapando la pelota azul"
             },
             {
@@ -222,7 +222,7 @@ export default function HomePage() {
               title: "5. Falta de estimulación mental",
               text: "Los juguetes comunes pierden el interés rápidamente. Al transformarse en pleno vuelo de disco a pelota saltarina, agudiza los reflejos y coordinación de tu mascota.",
               meta: "Solución: Reflejos y agilidad mental",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796682065696-jj6oa8y7.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796682065696-jj6oa8y7.jpg?_wi=2",
               imageAlt: "Frisbee Mágico volando en el parque"
             }
           ]}
