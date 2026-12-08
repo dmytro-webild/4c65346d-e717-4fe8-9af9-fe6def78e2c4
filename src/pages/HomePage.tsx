@@ -112,8 +112,8 @@ export default function HomePage() {
             {
               title: "3. ATRAPA",
               description: "En pleno vuelo, el resorte la vuelve a transformar en pelota saltarina.",
-              imageSrc: "https://img.b2bpic.net/free-photo/close-up-beautiful-dachshund-dog-with-chewing-toy_23-2149202502.jpg",
-              imageAlt: "Close up on beautiful dachshund dog with chewing toy",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796688913660-k0qjkbhp.jpg",
+              imageAlt: "Perro jugando con la pelota azul de juguete",
               tags: [
                 "Pelota 17 cm",
                 "Azul y amarillo",
