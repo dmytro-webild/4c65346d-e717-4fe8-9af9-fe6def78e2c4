@@ -47,6 +47,51 @@ export default function HomePage() {
         />
       </div>
 
+      <div id="testimonial" data-webild-section="TiltedQuotePair" data-webild-section-id="TiltedQuotePair-1" data-section="testimonial">
+        <TiltedQuotePair
+          note="Problemáticas que soluciona"
+          title="Problemas que resuelve"
+          description="Descubre cómo Frisbee Mágico soluciona el aburrimiento, sobrepeso y estrés de tu mascota."
+          items={[
+            {
+              title: "1. Sobrepeso por sedentarismo",
+              text: "La falta de actividad física causa sobrepeso y aletargamiento. Frisbee Mágico motiva carreras intensas y saltos, quemando calorías y manteniendo el peso ideal de tu perro.",
+              meta: "Solución: Ejercicio activo y control de peso",
+              imageSrc: "https://img.b2bpic.net/free-photo/lateral-view-funny-dog-looking-bone_23-2148366844.jpg?_wi=2",
+              imageAlt: "Perro jugando alegremente al aire libre"
+            },
+            {
+              title: "2. Hiperactividad y exceso de energía",
+              text: "Sin un juego estimulante acumulan energía e inquietud. Su mecanismo 2 en 1 (pelota y disco volador) mantiene su mente alerta y canaliza su fuerza de forma saludable.",
+              meta: "Solución: Liberación sana de energía",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796688913660-k0qjkbhp.jpg?_wi=2",
+              imageAlt: "Perro atrapando la pelota azul"
+            },
+            {
+              title: "3. Soledad y aburrimiento en casa",
+              text: "Quedarse solo durante el día provoca aburrimiento y tristeza. Su diseño dinámico despierta el instinto de juego autónomo e interactivo para mantenerse entretenido.",
+              meta: "Solución: Entretenimiento constante",
+              imageSrc: "https://img.b2bpic.net/free-photo/man-playing-with-dog_23-2148518238.jpg",
+              imageAlt: "Dueño jugando felizmente con su perro"
+            },
+            {
+              title: "4. Conducta destructiva y destrozos",
+              text: "Morder muebles, ropa o calzado surge por estrés y aburrimiento. Este juguete de plástico ABS suave y flexible redirige la mordida hacia un objeto seguro.",
+              meta: "Solución: Protección del hogar y mordida segura",
+              imageSrc: "https://img.b2bpic.net/free-photo/handsome-young-male-casual-outfit-playing-with-cute-dog-while-sitting-near-lake-boy-wearing-blue-shirt-white-jeans-shorts_1157-50530.jpg",
+              imageAlt: "Perro jugando de manera segura con su juguete"
+            },
+            {
+              title: "5. Falta de estimulación mental",
+              text: "Los juguetes comunes pierden el interés rápidamente. Al transformarse en pleno vuelo de disco a pelota saltarina, agudiza los reflejos y coordinación de tu mascota.",
+              meta: "Solución: Reflejos y agilidad mental",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796682065696-jj6oa8y7.jpg?_wi=2",
+              imageAlt: "Frisbee Mágico volando en el parque"
+            }
+          ]}
+        />
+      </div>
+
       <div id="metrics" data-webild-section="MetricsPhotoHold" data-webild-section-id="MetricsPhotoHold-1" data-section="metrics">
         <MetricsPhotoHold
           note="Salud y diversión"
@@ -179,51 +224,6 @@ export default function HomePage() {
                 text: "Comprar Pack 3",
                 href: "#contact"
               }
-            }
-          ]}
-        />
-      </div>
-
-      <div id="testimonial" data-webild-section="TiltedQuotePair" data-webild-section-id="TiltedQuotePair-1" data-section="testimonial">
-        <TiltedQuotePair
-          note="Problemáticas que soluciona"
-          title="Problemas que resuelve"
-          description="Descubre cómo Frisbee Mágico soluciona el aburrimiento, sobrepeso y estrés de tu mascota."
-          items={[
-            {
-              title: "1. Sobrepeso por sedentarismo",
-              text: "La falta de actividad física causa sobrepeso y aletargamiento. Frisbee Mágico motiva carreras intensas y saltos, quemando calorías y manteniendo el peso ideal de tu perro.",
-              meta: "Solución: Ejercicio activo y control de peso",
-              imageSrc: "https://img.b2bpic.net/free-photo/lateral-view-funny-dog-looking-bone_23-2148366844.jpg?_wi=2",
-              imageAlt: "Perro jugando alegremente al aire libre"
-            },
-            {
-              title: "2. Hiperactividad y exceso de energía",
-              text: "Sin un juego estimulante acumulan energía e inquietud. Su mecanismo 2 en 1 (pelota y disco volador) mantiene su mente alerta y canaliza su fuerza de forma saludable.",
-              meta: "Solución: Liberación sana de energía",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796688913660-k0qjkbhp.jpg?_wi=2",
-              imageAlt: "Perro atrapando la pelota azul"
-            },
-            {
-              title: "3. Soledad y aburrimiento en casa",
-              text: "Quedarse solo durante el día provoca aburrimiento y tristeza. Su diseño dinámico despierta el instinto de juego autónomo e interactivo para mantenerse entretenido.",
-              meta: "Solución: Entretenimiento constante",
-              imageSrc: "https://img.b2bpic.net/free-photo/man-playing-with-dog_23-2148518238.jpg",
-              imageAlt: "Dueño jugando felizmente con su perro"
-            },
-            {
-              title: "4. Conducta destructiva y destrozos",
-              text: "Morder muebles, ropa o calzado surge por estrés y aburrimiento. Este juguete de plástico ABS suave y flexible redirige la mordida hacia un objeto seguro.",
-              meta: "Solución: Protección del hogar y mordida segura",
-              imageSrc: "https://img.b2bpic.net/free-photo/handsome-young-male-casual-outfit-playing-with-cute-dog-while-sitting-near-lake-boy-wearing-blue-shirt-white-jeans-shorts_1157-50530.jpg",
-              imageAlt: "Perro jugando de manera segura con su juguete"
-            },
-            {
-              title: "5. Falta de estimulación mental",
-              text: "Los juguetes comunes pierden el interés rápidamente. Al transformarse en pleno vuelo de disco a pelota saltarina, agudiza los reflejos y coordinación de tu mascota.",
-              meta: "Solución: Reflejos y agilidad mental",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796682065696-jj6oa8y7.jpg?_wi=2",
-              imageAlt: "Frisbee Mágico volando en el parque"
             }
           ]}
         />
