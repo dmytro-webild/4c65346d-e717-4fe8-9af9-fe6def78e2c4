@@ -39,8 +39,8 @@ const DEFAULT_ITEMS: TiltedQuotePairItem[] = [
     title: "2. Hiperactividad y exceso de energía",
     text: "Sin un juego estimulante acumulante mucha energía e inquietud. Su mecanismo 2 en 1 (pelota y disco volador) mantiene su mente alerta y canaliza su fuerza de forma saludable.",
     meta: "Solución: Liberación sana de energía",
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796688913660-k0qjkbhp.jpg",
-    imageAlt: "Perro atrapando la pelota azul",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796692146471-85nwqkic.jpg",
+    imageAlt: "Perro jugando con hiperactividad y liberando energía",
   },
   {
     title: "3. Soledad y aburrimiento en casa",
