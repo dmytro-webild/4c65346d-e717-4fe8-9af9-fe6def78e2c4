@@ -71,7 +71,7 @@ export default function HomePage() {
               title: "3. Soledad y aburrimiento en casa",
               text: "Quedarse solo durante el día provoca aburrimiento y tristeza. Su diseño dinámico despierta el instinto de juego autónomo e interactivo para mantenerse entretenido.",
               meta: "Solución: Entretenimiento constante",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796693150506-t4ljpbj6.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796693150506-t4ljpbj6.jpg?_wi=2",
               imageAlt: "Perro en casa combate la soledad y aburrimiento con juego"
             },
             {
