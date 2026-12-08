@@ -46,8 +46,8 @@ const DEFAULT_ITEMS: TiltedQuotePairItem[] = [
     title: "3. Soledad y aburrimiento en casa",
     text: "Quedarse solo durante el día provoca aburrimiento y tristeza. Su diseño dinámico despierta el instinto de juego autónomo e interactivo para mantenerse entretenido.",
     meta: "Solución: Entretenimiento constante",
-    imageSrc: "https://img.b2bpic.net/free-photo/man-playing-with-dog_23-2148518238.jpg?_wi=1",
-    imageAlt: "Dueño jugando felizmente con su perro",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796693150506-t4ljpbj6.jpg",
+    imageAlt: "Perro en casa combate la soledad y aburrimiento con juego",
   },
   {
     title: "4. Conducta destructiva y destrozos",
