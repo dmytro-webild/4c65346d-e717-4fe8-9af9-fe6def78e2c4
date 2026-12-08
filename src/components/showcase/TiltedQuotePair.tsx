@@ -25,6 +25,8 @@ export type TiltedQuotePairProps = {
   autoplay?: number;
   ariaLabel?: string;
   className?: string;
+  tone?: string;
+  descriptionClassName?: string;
 };
 
 const DEFAULT_ITEMS: TiltedQuotePairItem[] = [
@@ -76,6 +78,8 @@ const TiltedQuotePair = ({
   autoplay = 6,
   ariaLabel,
   className,
+  tone = "accent",
+  descriptionClassName,
 }: TiltedQuotePairProps) => {
   const rootRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
@@ -167,7 +171,7 @@ const TiltedQuotePair = ({
       <div className="w-[var(--container)] mx-auto flex flex-col items-center">
         {(note || title) && (
           <div style={revealStyle(0)} className="mb-[clamp(2rem,4vw,3.5rem)] text-center">
-            <NudgeHeader note={note} title={title} description={description} />
+            <NudgeHeader note={note} title={title} description={description} tone={tone} descriptionClassName={descriptionClassName} />
           </div>
         )}
 
