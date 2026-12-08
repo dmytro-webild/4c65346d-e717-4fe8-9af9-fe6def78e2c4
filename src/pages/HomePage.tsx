@@ -64,7 +64,7 @@ export default function HomePage() {
               title: "2. Hiperactividad y exceso de energía",
               text: "Sin un juego estimulante acumulan energía e inquietud. Su mecanismo 2 en 1 (pelota y disco volador) mantiene su mente alerta y canaliza su fuerza de forma saludable.",
               meta: "Solución: Liberación sana de energía",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796692146471-85nwqkic.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NA6CgNascFZrSnMUfSoG5MYwIn/uploaded-1796692146471-85nwqkic.jpg?_wi=2",
               imageAlt: "Perro jugando con hiperactividad y liberando energía"
             },
             {
