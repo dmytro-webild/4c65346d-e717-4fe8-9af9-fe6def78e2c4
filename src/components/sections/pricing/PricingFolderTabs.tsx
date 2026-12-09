@@ -38,7 +38,7 @@ const DEFAULT_ITEMS: Plan[] = [
     period: "CLP",
     description: "Precio normal $29.990",
     features: ["Azul con amarillo", "Envío a todo Chile", "100% Garantizado"],
-    button: { text: "Comprar 1 unidad", href: "#contact" },
+    button: { text: "Comprar 1 unidad", href: "#contact?pack=pack1" },
   },
   {
     label: "Pack 2",
@@ -49,7 +49,7 @@ const DEFAULT_ITEMS: Plan[] = [
     badge: "🔥 MÁS VENDIDO",
     featured: true,
     features: ["2 Frisbees Azul/Amarillo", "Envío prioritario a Chile", "Ahorro inmediato de $14.990"],
-    button: { text: "Comprar Pack 2", href: "#contact" },
+    button: { text: "Comprar Pack 2", href: "#contact?pack=pack2" },
   },
   {
     label: "Pack 3",
@@ -59,7 +59,7 @@ const DEFAULT_ITEMS: Plan[] = [
     description: "El mayor descuento para regalar",
     badge: "🎁 MÁXIMO AHORRO",
     features: ["3 Frisbees Azul/Amarillo", "Envío gratis a todo Chile", "Máximo ahorro familiar"],
-    button: { text: "Comprar Pack 3", href: "#contact" },
+    button: { text: "Comprar Pack 3", href: "#contact?pack=pack3" },
   },
 ];
 

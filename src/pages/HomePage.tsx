@@ -191,7 +191,7 @@ export default function HomePage() {
               ],
               button: {
                 text: "Comprar 1 unidad",
-                href: "#contact"
+                href: "#contact?pack=pack1"
               }
             },
             {
@@ -207,7 +207,7 @@ export default function HomePage() {
               ],
               button: {
                 text: "Comprar Pack 2",
-                href: "#contact"
+                href: "#contact?pack=pack2"
               }
             },
             {
@@ -223,7 +223,7 @@ export default function HomePage() {
               ],
               button: {
                 text: "Comprar Pack 3",
-                href: "#contact"
+                href: "#contact?pack=pack3"
               }
             }
           ]}
