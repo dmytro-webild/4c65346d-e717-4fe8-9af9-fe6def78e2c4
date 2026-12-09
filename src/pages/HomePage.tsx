@@ -267,7 +267,7 @@ export default function HomePage() {
 
       <div id="contact" data-webild-section="ContactFramedWindow" data-webild-section-id="ContactFramedWindow-1" data-section="contact">
         <ContactFramedWindow
-          title="contáctanos"
+          title="pide tu frisbee mágico "
           submitText="Enviar consulta"
           successText="¡Gracias! Te responderemos muy pronto para coordinar tu despacho."
           caption="Consultas y entregas"
