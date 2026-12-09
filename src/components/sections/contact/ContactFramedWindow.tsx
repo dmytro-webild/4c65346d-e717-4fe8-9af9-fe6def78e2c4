@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { CheckCircle2, CreditCard, ExternalLink } from "lucide-react";
 import { useImageReady, useKitMotion } from "@/components/kit/kitMotion";
 import NudgeHeader from "@/components/kit/NudgeHeader";
 import NudgeFrame from "@/components/kit/NudgeFrame";
@@ -11,6 +12,41 @@ import { useSiteForm } from "@/components/kit/submitForm";
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type Photo = { imageSrc: string; imageAlt?: string };
+
+type PackOption = {
+  id: string;
+  name: string;
+  shortName: string;
+  price: string;
+  link: string;
+  badge?: string;
+};
+
+const PACK_OPTIONS: PackOption[] = [
+  {
+    id: "pack1",
+    name: "1 Unidad (Frisbee Mágico)",
+    shortName: "1 Unidad",
+    price: "$24.990 CLP",
+    link: "https://mpago.li/26GuVuD",
+  },
+  {
+    id: "pack2",
+    name: "Pack 2 (2 Frisbees Mágicos)",
+    shortName: "Pack 2",
+    price: "$44.990 CLP",
+    link: "https://mpago.li/28CEmLu",
+    badge: "🔥 Más Vendido",
+  },
+  {
+    id: "pack3",
+    name: "Pack 3 (3 Frisbees Mágicos)",
+    shortName: "Pack 3",
+    price: "$59.990 CLP",
+    link: "https://mpago.li/2NprETy",
+    badge: "🎁 Máximo Ahorro",
+  },
+];
 
 type ContactFramedWindowProps = {
   title?: string;
@@ -57,9 +93,26 @@ const ContactFramedWindow = ({
   const inView = useInView(windowRef, { once: true, amount: 0.2 });
   const form = useSiteForm();
   const [slide, setSlide] = useState({ current: 0, previous: -1, round: 0 });
+  const [selectedPackId, setSelectedPackId] = useState<string>("pack2");
   const { scrollYProgress } = useScroll({ target: windowRef, offset: ["start end", "end start"] });
   const drift = useTransform(scrollYProgress, [0, 1], ["-5%", "5%"]);
   const count = images.length;
+
+  useEffect(() => {
+    const syncPackFromHash = () => {
+      const hash = window.location.hash || window.location.search;
+      if (hash.includes("pack1") || hash.includes("pack-1")) {
+        setSelectedPackId("pack1");
+      } else if (hash.includes("pack2") || hash.includes("pack-2")) {
+        setSelectedPackId("pack2");
+      } else if (hash.includes("pack3") || hash.includes("pack-3")) {
+        setSelectedPackId("pack3");
+      }
+    };
+    syncPackFromHash();
+    window.addEventListener("hashchange", syncPackFromHash);
+    return () => window.removeEventListener("hashchange", syncPackFromHash);
+  }, []);
 
   useEffect(() => {
     if (!inView || count < 2) return;
@@ -97,53 +150,146 @@ const ContactFramedWindow = ({
   const imgReady = useImageReady(windowRef, inView);
   const play = (inView && imgReady) || reduce;
   const hidden = slide.round === 0 ? "inset(100% 0% 0% 0%)" : "inset(0% 0% 0% 100%)";
+  const selectedPack = PACK_OPTIONS.find((p) => p.id === selectedPackId) ?? PACK_OPTIONS[1];
 
   return (
     <section aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
       <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-[clamp(3rem,5vw,5rem)] lg:grid-cols-2 lg:items-stretch">
         <div className="flex flex-col">
           <NudgeHeader title={title} align="left" />
-          <motion.form
-            onSubmit={form.onSubmit}
-            initial={reduce ? false : { opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-            transition={{ duration: kit.base, ease: kit.ease, delay: 0.15 }}
-            className="mt-[clamp(2.5rem,5vw,4.5rem)] grid grid-cols-1 gap-x-[1rem] gap-y-[1.25rem] sm:grid-cols-2"
-          >
-            {form.honeypot}
-            {fields.map((field) => (
-              <label key={field.name} className={cn("flex min-w-0 flex-col gap-[0.5rem]", field.wide && "sm:col-span-2")}>
-                <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)]">{field.label}</p>
-                <input
-                  name={field.name}
-                  type={field.type}
-                  required={field.required}
-                  className="w-full min-w-0 rounded-none bg-card px-[1rem] py-[0.875rem] text-[length:var(--text-body)] text-card-foreground outline-none ring-foreground transition-shadow focus:ring-[1.5px]"
+          {form.sent ? (
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
+              className="mt-[clamp(2rem,4vw,3.5rem)] flex flex-col gap-6 bg-card p-6 sm:p-8 text-card-foreground border border-border/80 rounded-[var(--radius-card)] shadow-xl"
+            >
+              <div className="flex items-center gap-3">
+                <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                  <CheckCircle2 className="size-7 stroke-[2.5]" />
+                </div>
+                <div>
+                  <h3 className="font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] font-bold text-foreground">
+                    ¡Pedido registrado!
+                  </h3>
+                  <p className="font-mono text-[length:var(--text-small)] text-muted-foreground uppercase">
+                    {successText}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2 bg-background/80 p-4 border border-border/60 rounded-md">
+                <div className="flex items-center justify-between text-xs font-mono uppercase text-muted-foreground">
+                  <span>Resumen del pedido</span>
+                  <span className="font-bold text-accent">{selectedPack.badge ?? "OFERTA NAVIDAD"}</span>
+                </div>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                  <span className="font-bold text-foreground text-base sm:text-lg">{selectedPack.name}</span>
+                  <span className="font-mono font-bold text-accent text-lg">{selectedPack.price}</span>
+                </div>
+              </div>
+
+              <div className="bg-amber-500/15 border border-amber-500/30 p-4 rounded-md text-amber-950 dark:text-amber-200">
+                <p className="text-sm sm:text-base font-semibold leading-relaxed">
+                  Tu pedido queda confirmado cuando se acredita el pago.
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-3 pt-2">
+                <a
+                  href={selectedPack.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary w-full py-4 px-6 text-center text-lg sm:text-xl font-bold shadow-lg flex items-center justify-center gap-3 bg-accent text-accent-foreground hover:opacity-90 transition-all transform hover:scale-[1.01] active:scale-[0.99]"
+                >
+                  <CreditCard className="size-6 shrink-0" />
+                  <span>Pagar ahora ({selectedPack.price})</span>
+                  <ExternalLink className="size-5 shrink-0 opacity-80" />
+                </a>
+
+                <p className="text-center font-mono text-xs text-muted-foreground pt-1">
+                  🔒 Se abrirá MercadoPago en una pestaña nueva.
+                </p>
+              </div>
+            </motion.div>
+          ) : (
+            <motion.form
+              onSubmit={form.onSubmit}
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+              transition={{ duration: kit.base, ease: kit.ease, delay: 0.15 }}
+              className="mt-[clamp(2.5rem,5vw,4.5rem)] grid grid-cols-1 gap-x-[1rem] gap-y-[1.25rem] sm:grid-cols-2"
+            >
+              {form.honeypot}
+              <input type="hidden" name="pack" value={selectedPack.name} />
+
+              <div className="flex flex-col gap-[0.5rem] sm:col-span-2">
+                <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)]">
+                  Selecciona tu pack
+                </p>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                  {PACK_OPTIONS.map((pack) => {
+                    const isChosen = selectedPackId === pack.id;
+                    return (
+                      <button
+                        key={pack.id}
+                        type="button"
+                        onClick={() => setSelectedPackId(pack.id)}
+                        className={cn(
+                          "flex flex-col items-start gap-1 p-3 text-left transition-all border cursor-pointer",
+                          isChosen
+                            ? "bg-accent/15 border-accent text-foreground ring-1 ring-accent"
+                            : "bg-card border-border/70 text-card-foreground hover:bg-card/80"
+                        )}
+                      >
+                        <div className="flex w-full items-center justify-between gap-1">
+                          <span className="font-mono text-xs font-bold uppercase">{pack.shortName}</span>
+                          {pack.badge && (
+                            <span className="text-[0.65rem] font-bold text-accent">{pack.badge.split(" ")[0]}</span>
+                          )}
+                        </div>
+                        <span className="text-sm font-bold text-accent">{pack.price}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {fields.map((field) => (
+                <label key={field.name} className={cn("flex min-w-0 flex-col gap-[0.5rem]", field.wide && "sm:col-span-2")}>
+                  <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)]">{field.label}</p>
+                  <input
+                    name={field.name}
+                    type={field.type}
+                    required={field.required}
+                    className="w-full min-w-0 rounded-none bg-card px-[1rem] py-[0.875rem] text-[length:var(--text-body)] text-card-foreground outline-none ring-foreground transition-shadow focus:ring-[1.5px]"
+                  />
+                </label>
+              ))}
+              <label className="flex min-w-0 flex-col gap-[0.5rem] sm:col-span-2">
+                <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)]">{messageLabel}</p>
+                <textarea
+                  name="message"
+                  rows={4}
+                  required
+                  placeholder="Escribe tu dirección o cualquier nota para el envío..."
+                  className="w-full resize-none rounded-none bg-card px-[1rem] py-[0.875rem] text-[length:var(--text-body)] text-card-foreground outline-none ring-foreground transition-shadow focus:ring-[1.5px]"
                 />
               </label>
-            ))}
-            <label className="flex min-w-0 flex-col gap-[0.5rem] sm:col-span-2">
-              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)]">{messageLabel}</p>
-              <textarea
-                name="message"
-                rows={5}
-                required
-                className="w-full resize-none rounded-none bg-card px-[1rem] py-[0.875rem] text-[length:var(--text-body)] text-card-foreground outline-none ring-foreground transition-shadow focus:ring-[1.5px]"
-              />
-            </label>
-            <div className="flex flex-wrap items-center gap-[1rem] pt-[0.5rem] sm:col-span-2">
-              <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="btn-primary group gap-[0.75rem] pl-[0.4rem]">
-                <div aria-hidden="true" className="grid size-[2.05rem] place-items-center bg-secondary text-secondary-foreground transition-colors duration-[var(--dur-fast)] group-hover:bg-background group-focus-visible:bg-background">
-                  <svg viewBox="0 0 16 16" className="size-[0.9rem]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="square">
-                    <path d="M3 4l4 4-4 4M8.5 4l4 4-4 4" />
-                  </svg>
-                </div>
-                <p className="btn-label">{form.sending ? sendingText : form.failed ? errorText : submitText}</p>
-              </button>
-              {form.sent && <p role="status" className="text-[length:var(--text-small)] text-muted-foreground">{successText}</p>}
-            </div>
-          </motion.form>
+              <div className="flex flex-wrap items-center gap-[1rem] pt-[0.5rem] sm:col-span-2">
+                <button type="submit" disabled={form.sending} aria-live="polite" className="btn-primary group gap-[0.75rem] pl-[0.4rem] w-full sm:w-auto">
+                  <div aria-hidden="true" className="grid size-[2.05rem] place-items-center bg-secondary text-secondary-foreground transition-colors duration-[var(--dur-fast)] group-hover:bg-background group-focus-visible:bg-background">
+                    <svg viewBox="0 0 16 16" className="size-[0.9rem]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="square">
+                      <path d="M3 4l4 4-4 4M8.5 4l4 4-4 4" />
+                    </svg>
+                  </div>
+                  <p className="btn-label">{form.sending ? sendingText : form.failed ? errorText : submitText}</p>
+                </button>
+                {form.failed && <p role="status" className="text-[length:var(--text-small)] text-destructive">{errorText}</p>}
+              </div>
+            </motion.form>
+          )}
         </div>
 
         <div className="flex flex-col items-end gap-[1.25rem]">
